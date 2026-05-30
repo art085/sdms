@@ -1,0 +1,122 @@
+[
+  {
+    "from": "east",
+    "to": "south",
+    "transport_type": "auto",
+    "duration_days": 5,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 1200
+  },
+  {
+    "from": "east",
+    "to": "south",
+    "transport_type": "rail",
+    "duration_days": 3,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 900
+  },
+  {
+    "from": "north",
+    "to": "south",
+    "transport_type": "rail",
+    "duration_days": 3,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 800
+  },
+  {
+    "from": "north",
+    "to": "south",
+    "transport_type": "auto",
+    "duration_days": 6,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 1300
+  },
+  {
+    "from": "central",
+    "to": "south",
+    "transport_type": "auto",
+    "duration_days": 3,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 900
+  },
+  {
+    "from": "central",
+    "to": "south",
+    "transport_type": "rail",
+    "duration_days": 2,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 700
+  },
+  {
+    "from": "west",
+    "to": "south",
+    "transport_type": "auto",
+    "duration_days": 7,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 1500
+  },
+  {
+    "from": "west",
+    "to": "south",
+    "transport_type": "rail",
+    "duration_days": 4,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 950
+  },
+  {
+    "from": "north",
+    "to": "central",
+    "transport_type": "rail",
+    "duration_days": 2,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 600
+  },
+  {
+    "from": "central",
+    "to": "north",
+    "transport_type": "auto",
+    "duration_days": 4,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 900
+  },
+  {
+    "from": "east",
+    "to": "central",
+    "transport_type": "auto",
+    "duration_days": 3,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 800
+  },
+  {
+    "from": "central",
+    "to": "east",
+    "transport_type": "rail",
+    "duration_days": 2,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 650
+  },
+  {
+    "from": "west",
+    "to": "central",
+    "transport_type": "auto",
+    "duration_days": 5,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 1100
+  },
+  {
+    "from": "central",
+    "to": "west",
+    "transport_type": "rail",
+    "duration_days": 3,
+    "capacity_per_unit": 2000,
+    "cost_per_tonne": 700
+  },
+  {
+    "from": "east",
+    "to": "north",
+    "transport_type": "auto",
+    "duration_days": 5,
+    "capacity_per_unit": 100,
+    "cost_per_tonne": 1100
+  }
+]
