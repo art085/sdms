@@ -4,6 +4,7 @@ import AlertPanel from './AlertPanel'
 import KazakhstanMap from './KazakhstanMap'
 import ForecastChart from './ForecastChart'
 import ScenarioSimulator from './ScenarioSimulator'
+import SavedRecommendations from './SavedRecommendations'
 import { formatDate } from '../utils/statusHelpers'
 
 function Header() {
@@ -102,6 +103,9 @@ export default function Dashboard({
           defaultRecipient={regions.find(r => r.status === 'critical')?.id ?? 'south'}
           onApprove={onApproveRoute}
         />
+
+        {/* Saved AI recommendations — appears once at least one rec is saved */}
+        <SavedRecommendations onApprove={onApproveRoute} />
       </main>
 
       <Footer updatedAt={summary?.updated_at} simulateNkz={simulateNkz} onToggleNkz={onToggleNkz} />

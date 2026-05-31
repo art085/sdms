@@ -37,6 +37,15 @@ export const suggestScenarios = (regionId, fuelType = 'ai92', volume = null) => 
 }
 
 export const fetchAiRecommendation = (regionId, model = 'llama3.2', fuelType = 'ai92') =>
-  client.post('/ai/recommend', { region_id: regionId, fuel_type: fuelType, model }).then(r => r.data)
+  client.post('/ai/recommend', { region_id: regionId, fuel_type: fuelType, model }, { timeout: 120000 }).then(r => r.data)
+
+export const saveRecommendation = (regionId, recommendation, model) =>
+  client.post('/ai/recommendations', { region_id: regionId, recommendation, model }).then(r => r.data)
+
+export const fetchSavedRecommendations = () =>
+  client.get('/ai/recommendations').then(r => r.data)
+
+export const approveRecommendation = (recId) =>
+  client.patch(`/ai/recommendations/${recId}/approve`).then(r => r.data)
 
 export default client

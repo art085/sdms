@@ -85,3 +85,19 @@ class AiRecommendResponse(BaseModel):
     recommendation: str
     model: str
     region_id: str
+
+
+class SaveRecommendationRequest(BaseModel):
+    region_id: str
+    recommendation: str
+    model: str
+
+
+class SavedRecommendation(BaseModel):
+    id: str
+    region_id: str
+    recommendation: str
+    model: str
+    status: str                      # "saved" | "approved"
+    saved_at: str                    # ISO 8601
+    approved_at: Optional[str] = None

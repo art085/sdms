@@ -271,8 +271,8 @@ export default function ScenarioSimulator({ defaultRecipient = null, onApprove }
         </div>
       )}
 
-      {/* Empty state — only before first calculation */}
-      {!loading && !hasCalculated && scenarios.length === 0 && (
+      {/* Empty state */}
+      {!loading && !error && scenarios.length === 0 && (
         <div className="text-center text-sm text-gray-600 py-4">
           Выберите регион и нажмите «Рассчитать сценарии»
         </div>
@@ -280,7 +280,7 @@ export default function ScenarioSimulator({ defaultRecipient = null, onApprove }
 
       {/* AI recommendation — always shown after any calculation attempt */}
       {hasCalculated && !loading && (
-        <AiRecommendation regionId={recipientId} />
+        <AiRecommendation regionId={recipientId} onApprove={onApprove} />
       )}
     </div>
   )
