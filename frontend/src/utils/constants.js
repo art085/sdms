@@ -15,7 +15,7 @@ export const STATUS_LABELS = {
   critical: 'КРИТИЧНО',
   warning:  'УГРОЗА',
   stable:   'СТАБИЛЬНО',
-  surplus:  'СУРПЛЮТ',
+  surplus:  'ИЗЛИШЕК',
 }
 
 export const STATUS_BG_CLASSES = {

@@ -104,7 +104,7 @@ describe('KazakhstanMap', () => {
     expect(screen.getAllByText('КРИТИЧНО').length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText('УГРОЗА').length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText('СТАБИЛЬНО').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText('СУРПЛЮТ').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('ИЗЛИШЕК').length).toBeGreaterThanOrEqual(1)
   })
 })
 

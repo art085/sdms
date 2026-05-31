@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import { calculateScenario, suggestScenarios } from '../api/client'
 import { STATUS_COLORS, STATUS_LABELS } from '../utils/constants'
+import AiRecommendation from './AiRecommendation'
 
 const REGIONS = [
   { id: 'north',   label: 'Север' },
@@ -121,10 +122,12 @@ export default function ScenarioSimulator({ defaultRecipient = null, onApprove }
   const [scenarios, setScenarios]       = useState([])
   const [loading, setLoading]           = useState(false)
   const [error, setError]               = useState(null)
+  const [hasCalculated, setHasCalculated] = useState(false)
 
   async function handleCalculate() {
     setError(null)
     setScenarios([])
+    setHasCalculated(true)
     setLoading(true)
     try {
       if (mode === 'auto') {
@@ -177,7 +180,7 @@ export default function ScenarioSimulator({ defaultRecipient = null, onApprove }
             className="rounded-lg bg-gray-800 border border-gray-700 px-3 py-1.5 text-white
                        focus:outline-none focus:ring-2 focus:ring-indigo-500"
             value={recipientId}
-            onChange={e => { setRecipientId(e.target.value); setScenarios([]); setError(null) }}
+            onChange={e => { setRecipientId(e.target.value); setScenarios([]); setError(null); setHasCalculated(false) }}
             data-testid="select-recipient"
           >
             {REGIONS.map(r => (
@@ -268,11 +271,16 @@ export default function ScenarioSimulator({ defaultRecipient = null, onApprove }
         </div>
       )}
 
-      {/* Empty state */}
-      {!loading && !error && scenarios.length === 0 && (
+      {/* Empty state — only before first calculation */}
+      {!loading && !hasCalculated && scenarios.length === 0 && (
         <div className="text-center text-sm text-gray-600 py-4">
           Выберите регион и нажмите «Рассчитать сценарии»
         </div>
+      )}
+
+      {/* AI recommendation — always shown after any calculation attempt */}
+      {hasCalculated && !loading && (
+        <AiRecommendation regionId={recipientId} />
       )}
     </div>
   )

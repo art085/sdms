@@ -73,3 +73,15 @@ class DashboardSummary(BaseModel):
     warning_regions_count: int
     free_capacity_total: float
     updated_at: str
+
+
+class AiRecommendRequest(BaseModel):
+    region_id: str
+    fuel_type: str = "ai92"
+    model: str = "llama3.2"
+
+
+class AiRecommendResponse(BaseModel):
+    recommendation: str
+    model: str
+    region_id: str

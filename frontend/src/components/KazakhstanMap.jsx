@@ -197,6 +197,7 @@ export default function KazakhstanMap({ regions = [], activeRoutes = [], onRegio
               data-testid={`map-region-${id}`}
               data-status={status ?? 'no-data'}
               data-region-id={id}
+              fill={color}
               transform={`translate(${bx.toFixed(1)}, ${by.toFixed(1)})`}
               onClick={() => onRegionClick?.(id)}
               style={{ cursor: 'pointer' }}

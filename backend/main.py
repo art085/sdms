@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List
 
-from routers import regions, forecast, scenarios
+from routers import regions, forecast, scenarios, ai
 from core.calculator import calc_region_kpis
 from core.data_loader import get_current_snapshot, load_regions
 from core.constants import WARNING_THRESHOLD_DAYS, FORECAST_HORIZON_DAYS
@@ -24,6 +24,7 @@ app.add_middleware(
 app.include_router(regions.router)
 app.include_router(forecast.router)
 app.include_router(scenarios.router)
+app.include_router(ai.router)
 
 
 # ---------------------------------------------------------------------------

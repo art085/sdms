@@ -59,7 +59,7 @@ describe('getStatusLabel', () => {
     expect(getStatusLabel('critical')).toBe('КРИТИЧНО')
     expect(getStatusLabel('warning')).toBe('УГРОЗА')
     expect(getStatusLabel('stable')).toBe('СТАБИЛЬНО')
-    expect(getStatusLabel('surplus')).toBe('СУРПЛЮТ')
+    expect(getStatusLabel('surplus')).toBe('ИЗЛИШЕК')
   })
 })
 

@@ -36,4 +36,7 @@ export const suggestScenarios = (regionId, fuelType = 'ai92', volume = null) => 
   return client.get(`/scenarios/suggest/${regionId}`, { params }).then(r => r.data)
 }
 
+export const fetchAiRecommendation = (regionId, model = 'llama3.2', fuelType = 'ai92') =>
+  client.post('/ai/recommend', { region_id: regionId, fuel_type: fuelType, model }).then(r => r.data)
+
 export default client

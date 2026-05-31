@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { getStatusLabel, formatTonnes } from '../utils/statusHelpers'
 
 function AlertCard({ alert, onClick }) {
@@ -33,6 +34,29 @@ function EmptyState() {
 }
 
 export default function AlertPanel({ alerts = [], onApproveRoute, onRegionClick }) {
+  const [statusMsg, setStatusMsg]     = useState(null)
+  const [approving, setApproving]     = useState(false)
+
+  function handleSimulate() {
+    onApproveRoute?.('simulate')
+    setStatusMsg({ type: 'info', text: 'Сброс маршрутов — прогноз без вмешательства' })
+    setTimeout(() => setStatusMsg(null), 4000)
+  }
+
+  async function handleApprove() {
+    setApproving(true)
+    setStatusMsg(null)
+    try {
+      await onApproveRoute?.('approve')
+      setStatusMsg({ type: 'success', text: 'Оптимальный маршрут утверждён — карта обновлена' })
+    } catch {
+      setStatusMsg({ type: 'error', text: 'Не удалось утвердить маршрут' })
+    } finally {
+      setApproving(false)
+      setTimeout(() => setStatusMsg(null), 4000)
+    }
+  }
+
   return (
     <div className="space-y-3" data-testid="alert-panel">
       <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-400">
@@ -45,21 +69,38 @@ export default function AlertPanel({ alerts = [], onApproveRoute, onRegionClick 
         alerts.map(a => <AlertCard key={a.region_id} alert={a} onClick={onRegionClick} />)
       )}
 
+      {statusMsg && (
+        <div
+          className={`rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+            statusMsg.type === 'success' ? 'bg-green-900/50 text-green-300 border border-green-700' :
+            statusMsg.type === 'error'   ? 'bg-red-900/50 text-red-300 border border-red-700' :
+                                          'bg-blue-900/50 text-blue-300 border border-blue-700'
+          }`}
+          data-testid="alert-status-msg"
+        >
+          {statusMsg.type === 'success' ? '✅ ' : statusMsg.type === 'error' ? '⚠️ ' : 'ℹ️ '}
+          {statusMsg.text}
+        </div>
+      )}
+
       {alerts.length > 0 && (
         <div className="mt-4 flex gap-2">
           <button
             className="flex-1 rounded-lg bg-gray-700 px-4 py-2 text-sm text-white hover:bg-gray-600 transition-colors"
-            onClick={() => onApproveRoute?.('simulate')}
+            onClick={handleSimulate}
             data-testid="btn-simulate"
           >
             Simulate: Do Nothing
           </button>
           <button
-            className="flex-1 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-500 transition-colors"
-            onClick={() => onApproveRoute?.('approve')}
+            className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors ${
+              approving ? 'bg-green-800 cursor-not-allowed' : 'bg-green-600 hover:bg-green-500'
+            }`}
+            onClick={handleApprove}
+            disabled={approving}
             data-testid="btn-approve"
           >
-            Утвердить Маршрут
+            {approving ? '⏳ Загрузка...' : 'Утвердить Маршрут'}
           </button>
         </div>
       )}
